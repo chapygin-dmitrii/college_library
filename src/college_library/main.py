@@ -1,12 +1,15 @@
-from college_library import calculate_late_fee
 
+import sys
 
-def main():
-    days = 3
-    fee = calculate_late_fee(days)
-    print(f"Дней просрочки: {days}")
-    print(f"Штраф за просрочку: {fee} руб.")
+from PySide6.QtWidgets import QApplication
+
+from .window import MainWindow
 
 
 if __name__ == "__main__":
-    main()
+    app = QApplication(sys.argv)
+
+    window = MainWindow()
+    window.show()
+
+    sys.exit(app.exec())
